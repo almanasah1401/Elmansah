@@ -1,0 +1,271 @@
+<div class="app-container" [class.rtl]="i18n.isAr()" [class.theme-men]="section.current() === 'men'">
+  <!-- Header -->
+  <header class="main-header">
+    <div class="header-content">
+      <a href="#top" class="brand-link">
+        <img
+          src="logo.png"
+          [alt]="t().brandFull"
+          class="brand-logo"
+        />
+      </a>
+      <nav class="desktop-nav">
+        <a href="#services" class="nav-link">{{ t().nav.services }}</a>
+        <a href="#why" class="nav-link">{{ t().nav.why }}</a>
+        <a href="#booking" class="nav-link">{{ t().nav.booking }}</a>
+        <a href="#contact" class="nav-link">{{ t().nav.contact }}</a>
+      </nav>
+      <div class="header-actions">
+        <div class="premium-segmented-control" [class.is-men]="section.current() === 'men'" [class.is-ar]="i18n.isAr()">
+          <div class="segment-indicator"></div>
+          <button
+            class="segment-btn"
+            [class.active]="section.current() === 'women'"
+            (click)="section.setSection('women')"
+          >
+            {{ t().sections.women }}
+          </button>
+          <button
+            class="segment-btn"
+            [class.active]="section.current() === 'men'"
+            (click)="section.setSection('men')"
+          >
+            {{ t().sections.men }}
+          </button>
+        </div>
+        <button (click)="i18n.toggle()" class="lang-switch-btn">
+          {{ t().switchLang }}
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="hero-section">
+    <div class="hero-content">
+      <div class="hero-text-block">
+        <p class="eyebrow">{{ t().hero.eyebrow }}</p>
+        <h1 class="hero-title">
+          {{ t().hero.title }}
+          <div style="color: var(--primary); font-size: 0.6em; margin-top: 0.5rem;">{{ t().sections[section.current()] }}</div>
+        </h1>
+        <p class="hero-desc">{{ t().hero.desc }}</p>
+        <div class="hero-buttons">
+          <a href="#booking" class="btn btn-primary">{{ t().hero.cta }}</a>
+          <a [href]="'tel:' + t().contact.phone.replace(/[^0-9+]/g, '')" class="btn btn-secondary">{{ t().hero.ctaAlt }}</a>
+        </div>
+      </div>
+      <div class="hero-image-block">
+        <div class="image-bg-blur"></div>
+        <img
+          src="assets/flyer.png"
+          [alt]="i18n.isAr() ? 'صالون النرجس للمساج والتدليك' : 'Nargis Massage & Spa'"
+          class="hero-img"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="services-section">
+    <div class="services-intro">
+      <p class="eyebrow">{{ t().services.eyebrow }}</p>
+      <h2 class="section-title">{{ t().services.title }}</h2>
+      <p class="section-desc">{{ t().services.desc }}</p>
+    </div>
+
+    <div class="categories-list">
+      @for (catKey of activeCategories; track catKey; let idx = $index) {
+        <div class="category-block" [class.reverse]="idx % 2 === 1">
+          <!-- Category Info & Photo -->
+          <div class="category-info-col">
+            <div class="sticky-card">
+              <div class="img-wrapper">
+                <img
+                  [src]="'assets/flyer.png'"
+                  [alt]="getCategory(catKey).name"
+                  loading="lazy"
+                  class="cat-img"
+                />
+              </div>
+              <p class="cat-number">0{{ idx + 1 }}</p>
+              <h3 class="cat-title">{{ getCategory(catKey).name }}</h3>
+              <p class="cat-desc">{{ getCategory(catKey).desc }}</p>
+            </div>
+          </div>
+          <!-- Category Service Items -->
+          <div class="category-items-col">
+            <ul class="items-list">
+              @for (item of t().services.items; track item.name) {
+                @if (item.cat === catKey && (item.target === 'both' || item.target === section.current())) {
+                  <li class="service-item">
+                    <div class="item-details">
+                      <h4 class="item-name">{{ item.name }}</h4>
+                      <p class="item-desc">{{ item.desc }}</p>
+                      <span class="item-duration">
+                        {{ item.duration }} {{ t().services.min }}
+                      </span>
+                    </div>
+                    <div class="item-pricing">
+                      <span class="item-price">
+                        {{ item.price }}
+                        <span class="currency">{{ t().services.currency }}</span>
+                      </span>
+                      <a href="#booking" class="item-book-link">
+                        {{ t().services.book }} →
+                      </a>
+                    </div>
+                  </li>
+                }
+              }
+            </ul>
+          </div>
+        </div>
+      }
+
+      <!-- VIP Package highlight -->
+      @for (item of t().services.items; track item.name) {
+        @if (item.cat === 'vip' && (item.target === 'both' || item.target === section.current())) {
+          <div class="vip-highlight-card">
+            <img
+              src="logo.png"
+              [alt]="t().services.categories.vip.name"
+              loading="lazy"
+              class="vip-bg-img"
+            />
+            <div class="vip-gradient-overlay"></div>
+            <div class="vip-card-content">
+              <div class="vip-text-block">
+                <p class="vip-eyebrow">{{ t().services.categories.vip.name }}</p>
+                <h3 class="vip-title">{{ item.name }}</h3>
+                <p class="vip-desc">{{ item.desc }}</p>
+              </div>
+              <div class="vip-action-block">
+                <div class="vip-price-tag">
+                  <div class="vip-price">
+                    {{ item.price }}
+                    <span class="vip-currency">{{ t().services.currency }}</span>
+                  </div>
+                  <div class="vip-duration">
+                    {{ item.duration }} {{ t().services.min }}
+                  </div>
+                </div>
+                <a href="#booking" class="btn btn-white-cta">
+                  {{ t().services.book }}
+                </a>
+              </div>
+            </div>
+          </div>
+        }
+      }
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section class="gallery-section">
+    <div class="gallery-grid">
+      @for (imgSrc of galleryImages; track imgSrc; let idx = $index) {
+        <div class="gallery-item" [class.offset-gallery]="idx % 3 === 1">
+          <img
+            [src]="imgSrc"
+            alt="Nargis Spa Gallery"
+            loading="lazy"
+            class="gallery-img"
+          />
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- Why Section -->
+  <section id="why" class="why-section">
+    <div class="why-content">
+      <div class="why-image-block">
+        <img
+          src="assets/flyer.png"
+          [alt]="i18n.isAr() ? 'صالون النرجس للمساج والتدليك' : 'Nargis Massage & Spa treatment'"
+          loading="lazy"
+          class="why-img"
+        />
+      </div>
+      <div class="why-text-block">
+        <p class="eyebrow">{{ t().why.eyebrow }}</p>
+        <h2 class="section-title">{{ t().why.title }}</h2>
+        <ul class="why-items-list">
+          @for (item of t().why.items; track item.t; let idx = $index) {
+            <li class="why-item">
+              <span class="why-number">0{{ idx + 1 }}</span>
+              <div class="why-info">
+                <h3 class="why-item-title">{{ item.t }}</h3>
+                <p class="why-item-desc">{{ item.d }}</p>
+              </div>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Section -->
+  <section id="booking" class="booking-section">
+    <div class="booking-content">
+      <div class="booking-intro">
+        <p class="eyebrow">{{ t().booking.eyebrow }}</p>
+        <h2 class="section-title">{{ t().booking.title }}</h2>
+        <p class="section-desc">{{ t().booking.desc }}</p>
+      </div>
+      <div class="booking-form-wrapper">
+        @defer (on viewport) {
+          <app-booking-form></app-booking-form>
+        } @placeholder {
+          <div style="min-height: 250px; display: flex; align-items: center; justify-content: center; color: var(--primary); font-weight: 500;">
+            {{ i18n.isAr() ? 'جاري تحميل نموذج الحجز...' : 'Loading booking details...' }}
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact-section">
+    <div class="contact-card">
+      <p class="eyebrow">{{ t().contact.eyebrow }}</p>
+      <h2 class="section-title text-balance">{{ t().contact.title }}</h2>
+      <div class="contact-info-grid">
+        <div class="contact-item">
+          <div class="contact-label">{{ i18n.isAr() ? 'العنوان' : 'Address' }}</div>
+          <div class="contact-value">{{ t().contact.address }}</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">{{ i18n.isAr() ? 'الهاتف' : 'Phone' }}</div>
+          <div class="contact-value ltr-text">{{ t().contact.phone }}</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">{{ i18n.isAr() ? 'الأوقات' : 'Hours' }}</div>
+          <div class="contact-value">{{ t().contact.hours }}</div>
+        </div>
+      </div>
+      <div class="contact-actions">
+        <a
+          [href]="'https://wa.me/' + t().contact.phone.replace(/[^0-9]/g, '')"
+          target="_blank"
+          rel="noreferrer"
+          class="btn btn-primary"
+        >
+          {{ t().contact.cta }}
+        </a>
+        <a [href]="'tel:' + t().contact.phone.replace(/[^0-9+]/g, '')" class="btn btn-secondary">
+          {{ i18n.isAr() ? 'اتصل بنا' : 'Call us' }}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="bottom" class="main-footer">
+    <div class="footer-content">
+      <img src="logo.png" [alt]="t().brandFull" class="footer-logo" />
+      <span class="copyright">© {{ currentYear }} {{ t().brandFull }}. {{ t().footer.rights }}</span>
+    </div>
+  </footer>
+</div>
