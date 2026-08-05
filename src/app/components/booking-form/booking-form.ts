@@ -107,12 +107,109 @@ import { SectionService } from '../../services/section.service';
         </button>
       </div>
     </form>
+
+    @if (showSuccessCard()) {
+      <div class="success-card-overlay">
+        <div class="success-card" [class.rtl]="i18n.isAr()">
+          <div class="success-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+          </div>
+          <h3>{{ t().booking.successWhatsApp }}</h3>
+          <button type="button" class="btn-close-card" (click)="closeSuccessCard()">
+            {{ i18n.isAr() ? 'حسناً' : 'OK' }}
+          </button>
+        </div>
+      </div>
+    }
   `,
   styles: [`
     .booking-grid {
       display: grid;
       gap: 1.25rem;
     }
+
+    .success-card-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 1rem;
+    }
+    
+    .success-card {
+      background: var(--background);
+      border-radius: 1.5rem;
+      padding: 2rem;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      animation: slideUp 0.3s ease-out;
+    }
+    
+    .success-icon {
+      width: 4rem;
+      height: 4rem;
+      border-radius: 50%;
+      background: #d1fae5;
+      color: #059669;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+    }
+    
+    .success-icon svg {
+      width: 2rem;
+      height: 2rem;
+    }
+
+    .success-card h3 {
+      font-size: 1.25rem;
+      color: var(--foreground);
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .btn-close-card {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border: none;
+      border-radius: 9999px;
+      padding: 0.75rem 2rem;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.2s;
+      width: 100%;
+    }
+
+    .btn-close-card:hover {
+      opacity: 0.9;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
     
     .booking-grid.rtl {
       text-align: right;
@@ -265,6 +362,7 @@ export class BookingForm {
 
   readonly submitting = signal(false);
   readonly submitted = signal(false);
+  readonly showSuccessCard = signal(false);
 
   readonly bookingForm: FormGroup = this.fb.group({
     name: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(80)]],
@@ -302,6 +400,12 @@ export class BookingForm {
     return !!(control && control.invalid && (control.touched || this.submitted()));
   }
 
+  closeSuccessCard() {
+    this.showSuccessCard.set(false);
+    this.bookingForm.reset();
+    this.submitted.set(false);
+  }
+
   sendBooking() {
     this.submitted.set(true);
 
@@ -325,7 +429,8 @@ export class BookingForm {
 
     const phone = this.t().contact.phone.replace(/[^0-9]/g, '');
     const url = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
-    alert(this.t().booking.successWhatsApp);
+    
+    this.showSuccessCard.set(true);
     window.open(url, '_blank', 'noopener,noreferrer');
 
     setTimeout(() => {
