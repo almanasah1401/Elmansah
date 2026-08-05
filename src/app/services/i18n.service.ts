@@ -12,7 +12,7 @@ export const translations = {
     tagline: 'Massage & Spa',
     nav: { services: 'Services', why: 'Why Nargis', booking: 'Book', contact: 'Contact' },
     hero: {
-      eyebrow: 'Salon · Jeddah',
+      eyebrow: 'Salon · Al-Narjis',
       title: 'Your comfort. Your care. Pamper yourself with Nargis.',
       desc: 'Authentic massage, Moroccan hammam, and pedicure — in our salon, at home, or at your hotel. Separate sections for men and women with trained therapists and a calm, private atmosphere.',
       cta: 'Book a session',
@@ -79,7 +79,7 @@ export const translations = {
       desc: "Tell us a little about your visit — we'll confirm by WhatsApp within minutes.",
       name: 'Full name',
       namePh: 'Your name',
-      email: 'Email',
+      email: 'Email (Optional)',
       emailPh: 'you@example.com',
       duration: 'Duration',
       service: 'Treatment',
@@ -95,7 +95,7 @@ export const translations = {
         time: 'Please share a preferred time.',
       },
       msgTemplate: (name: string, email: string, service: string, duration: number, time: string, sectionName: string) =>
-        `New booking request from Nargis website:\nSection: ${sectionName}\nName: ${name}\nEmail: ${email}\nTreatment: ${service} (${duration} min)\nPreferred time: ${time}`,
+        `New booking request from Nargis website:\nSection: ${sectionName}\nName: ${name}${email ? `\nEmail: ${email}` : ''}\nTreatment: ${service} (${duration} min)\nPreferred time: ${time}`,
     },
   },
   ar: {
@@ -105,7 +105,7 @@ export const translations = {
     tagline: 'للمساج والتدليك',
     nav: { services: 'الخدمات', why: 'لماذا النرجس', booking: 'احجز', contact: 'تواصل' },
     hero: {
-      eyebrow: 'صالون · جدة',
+      eyebrow: 'صالون · النرجس',
       title: 'راحتك… عنايتك… دلّلي نفسك مع النرجس.',
       desc: 'مساج أصيل، حمّام مغربي، وبدكير — في الصالون أو في منزلك أو فندقك. أقسام منفصلة للرجال والنساء مع معالجين محترفين وأجواء هادئة وخاصة.',
       cta: 'احجز جلستك',
@@ -172,7 +172,7 @@ export const translations = {
       desc: 'أخبرينا قليلًا عن زيارتك — سنؤكّد الحجز عبر واتساب خلال دقائق.',
       name: 'الاسم الكامل',
       namePh: 'اسمك',
-      email: 'البريد الإلكتروني',
+      email: 'البريد الإلكتروني (اختياري)',
       emailPh: 'you@example.com',
       duration: 'المدة',
       service: 'الجلسة',
@@ -188,7 +188,7 @@ export const translations = {
         time: 'يرجى تحديد وقت مفضل.',
       },
       msgTemplate: (name: string, email: string, service: string, duration: number, time: string, sectionName: string) =>
-        `طلب حجز جديد من موقع النرجس:\nالقسم: ${sectionName}\nالاسم: ${name}\nالبريد: ${email}\nالجلسة: ${service} (${duration} دقيقة)\nالوقت المفضل: ${time}`,
+        `طلب حجز جديد من موقع النرجس:\nالقسم: ${sectionName}\nالاسم: ${name}${email ? `\nالبريد: ${email}` : ''}\nالجلسة: ${service} (${duration} دقيقة)\nالوقت المفضل: ${time}`,
     },
   },
 };

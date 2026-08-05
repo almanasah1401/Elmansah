@@ -268,7 +268,7 @@ export class BookingForm {
 
   readonly bookingForm: FormGroup = this.fb.group({
     name: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(80)]],
-    email: ['', [Validators.required, Validators.email, Validators.maxLength(160)]],
+    email: ['', [Validators.email, Validators.maxLength(160)]],
     service: ['', [Validators.required, Validators.maxLength(80)]],
     duration: [60, [Validators.required]],
     time: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(120)]]
@@ -316,7 +316,7 @@ export class BookingForm {
     const sectionName = this.t().sections[this.section.current()];
     const msg = this.t().booking.msgTemplate(
       name.trim(),
-      email.trim(),
+      email ? email.trim() : '',
       service,
       duration,
       time.trim(),
