@@ -10,7 +10,7 @@ export class SectionService {
 
   constructor() {
     if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('nargis-section') as Section;
+      const saved = localStorage.getItem('lavender-section') as Section;
       if (saved && (saved === 'men' || saved === 'women')) {
         this.current.set(saved);
       }
@@ -20,7 +20,7 @@ export class SectionService {
       const activeSection = this.current();
       if (typeof window !== 'undefined') {
         try {
-          localStorage.setItem('nargis-section', activeSection);
+          localStorage.setItem('lavender-section', activeSection);
         } catch (e) {}
       }
     });
