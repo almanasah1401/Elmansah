@@ -62,7 +62,7 @@ export const translations = {
     contact: {
       eyebrow: 'Visit',
       title: 'Come find your calm',
-      hours: 'Open daily · 7:00 AM — 12:00 AM',
+      hours: 'Daily · 7:00 — 24:00',
       phone: '+966 56 456 3997',
       address: 'Yanbu, KSA',
       cta: 'Book on WhatsApp',
@@ -155,7 +155,7 @@ export const translations = {
     contact: {
       eyebrow: 'زرنا',
       title: 'تعالِي تجدي سكينتك',
-      hours: 'يوميًا · ٧:٠٠ ص — ١٢:٠٠ منتصف الليل',
+      hours: 'يوميًا · من ٧ إلى ٢٤',
       phone: '+966 56 456 3997',
       address: 'ينبع، المملكة العربية السعودية',
       cta: 'احجز عبر واتساب',
