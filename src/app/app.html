@@ -102,9 +102,11 @@
                     <div class="item-details">
                       <h4 class="item-name">{{ item.name }}</h4>
                       <p class="item-desc">{{ item.desc }}</p>
-                      <span class="item-duration">
-                        {{ item.duration }} {{ t().services.min }}
-                      </span>
+                      @if (item.duration) {
+                        <span class="item-duration">
+                          {{ item.duration }} {{ t().services.min }}
+                        </span>
+                      }
                     </div>
                     <div class="item-pricing">
                       <span class="item-price">
