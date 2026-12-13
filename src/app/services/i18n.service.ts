@@ -236,4 +236,4 @@ export class I18nService {
   toggle(): void {
     this.lang.update((l) => (l === 'ar' ? 'en' : 'ar'));
   }
-}
+      }
