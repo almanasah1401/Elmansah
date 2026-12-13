@@ -102,11 +102,6 @@
                     <div class="item-details">
                       <h4 class="item-name">{{ item.name }}</h4>
                       <p class="item-desc">{{ item.desc }}</p>
-                      @if (item.duration) {
-                        <span class="item-duration">
-                          {{ item.duration }} {{ t().services.min }}
-                        </span>
-                      }
                     </div>
                     <div class="item-pricing">
                       <span class="item-price">
@@ -147,9 +142,6 @@
                   <div class="vip-price">
                     {{ item.price }}
                     <span class="vip-currency">{{ t().services.currency }}</span>
-                  </div>
-                  <div class="vip-duration">
-                    {{ item.duration }} {{ t().services.min }}
                   </div>
                 </div>
                 <a href="#booking" class="btn btn-white-cta">
@@ -198,8 +190,8 @@
             <li class="why-item">
               <span class="why-number">0{{ idx + 1 }}</span>
               <div class="why-info">
-                <h3 class="why-item-title">{{ item.t }}</h3>
-                <p class="why-item-desc">{{ item.d }}</p>
+                <h3 class="why-item-title">{{ idx === 1 && section.current() === 'men' ? t().why.menItem.t : item.t }}</h3>
+                <p class="why-item-desc">{{ idx === 1 && section.current() === 'men' ? t().why.menItem.d : item.d }}</p>
               </div>
             </li>
           }
