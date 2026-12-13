@@ -43,6 +43,7 @@ export const translations = {
         { name: 'Hand Manicure & Pedicure', desc: 'Traditional hand manicure and pedicure.', duration: 45, price: 100, cat: 'pedicure', target: 'both' },
         { name: 'Foot Manicure & Pedicure', desc: 'Foot-focused manicure and pedicure.', duration: 45, price: 110, cat: 'pedicure', target: 'both' },
         { name: 'Hand & Foot Manicure & Pedicure', desc: 'Complete hand and foot care in one session.', duration: 60, price: 210, cat: 'pedicure', target: 'both' },
+        { name: 'Deep Facial Cleansing', desc: 'Deep skin cleansing to remove impurities and restore a fresh glow.', duration: 0, price: 160, cat: 'pedicure', target: 'both' },
         { name: 'Lavender Relaxation Package', desc: '60-min massage + original Moroccan soap bath + steam.', duration: 120, price: 340, cat: 'packages', target: 'both' },
         { name: 'Lavender Bride Package', desc: '60-min massage + Moroccan soap bath + body scrub + steam.', duration: 150, price: 370, cat: 'packages', target: 'women' },
         { name: 'Lavender Groom Package', desc: '60-min massage + Moroccan soap bath + body scrub + steam.', duration: 150, price: 370, cat: 'packages', target: 'men' },
@@ -62,7 +63,7 @@ export const translations = {
     contact: {
       eyebrow: 'Visit',
       title: 'Come find your calm',
-      hours: 'Daily · 7:00 — 24:00',
+      hours: 'Open 24/7',
       phone: '+966 56 456 3997',
       address: 'Yanbu, KSA',
       cta: 'Book on WhatsApp',
@@ -95,7 +96,7 @@ export const translations = {
         time: 'Please share a preferred time.',
       },
       msgTemplate: (name: string, email: string, service: string, duration: number, time: string, sectionName: string) =>
-        `New booking request from Lavender website:\nSection: ${sectionName}\nName: ${name}${email ? `\nEmail: ${email}` : ''}\nTreatment: ${service} (${duration} min)\nPreferred time: ${time}`,
+        `New booking request from Lavender website:\nSection: ${sectionName}\nName: ${name}${email ? `\nEmail: ${email}` : ''}\nTreatment: ${service}${duration ? ` (${duration} min)` : ''}\nPreferred time: ${time}`,
     },
   },
   ar: {
@@ -106,7 +107,7 @@ export const translations = {
     nav: { services: 'الخدمات', why: 'لماذا لافندر', booking: 'احجز', contact: 'تواصل' },
     hero: {
       eyebrow: 'صالون · لافندر',
-      title: 'راحتك… عنايتك… دلّلي نفسك مع لافندر.',
+      title: 'راحتك… عنايتك… دلّل نفسك مع لافندر.',
       desc: 'مساج أصيل، حمّام مغربي، وبدكير — في الصالون أو في منزلك أو فندقك. أقسام منفصلة للرجال والنساء مع معالجين محترفين وأجواء هادئة وخاصة.',
       cta: 'احجز جلستك',
       ctaAlt: 'اتصل بنا',
@@ -136,6 +137,7 @@ export const translations = {
         { name: 'بدكير ومنكير يد', desc: 'بدكير ومنكير تقليدي لليدين.', duration: 45, price: 100, cat: 'pedicure', target: 'both' },
         { name: 'بدكير ومنكير قدم', desc: 'بدكير ومنكير مخصّص للقدمين.', duration: 45, price: 110, cat: 'pedicure', target: 'both' },
         { name: 'بدكير ومنكير يد وقدم', desc: 'عنايةٌ كاملة لليدين والقدمين في جلسةٍ واحدة.', duration: 60, price: 210, cat: 'pedicure', target: 'both' },
+        { name: 'تنظيف البشرة العميق', desc: 'تنظيف عميق للبشرة لإزالة الشوائب وإعادة النضارة.', duration: 0, price: 160, cat: 'pedicure', target: 'both' },
         { name: 'باقة استرخاء لافندر', desc: 'مساج ٦٠ دقيقة + حمام مغربي بالصابون + بخار.', duration: 120, price: 340, cat: 'packages', target: 'both' },
         { name: 'باقة عروس لافندر', desc: 'مساج ٦٠ دقيقة + حمام مغربي + صنفرة جسم + بخار.', duration: 150, price: 370, cat: 'packages', target: 'women' },
         { name: 'باقة عريس لافندر', desc: 'مساج ٦٠ دقيقة + حمام مغربي + صنفرة جسم + بخار.', duration: 150, price: 370, cat: 'packages', target: 'men' },
@@ -154,8 +156,8 @@ export const translations = {
     },
     contact: {
       eyebrow: 'زرنا',
-      title: 'تعالِي تجدي سكينتك',
-      hours: 'يوميًا · من ٧ إلى ٢٤',
+      title: 'تعال تجدي سكينتك',
+      hours: 'على مدار الساعة · ٢٤/٧',
       phone: '+966 56 456 3997',
       address: 'ينبع، المملكة العربية السعودية',
       cta: 'احجز عبر واتساب',
@@ -168,7 +170,7 @@ export const translations = {
     },
     booking: {
       eyebrow: 'الحجز',
-      title: 'احجزي جلستك',
+      title: 'احجز جلستك',
       desc: 'أخبرينا قليلًا عن زيارتك — سنؤكّد الحجز عبر واتساب خلال دقائق.',
       name: 'الاسم الكامل',
       namePh: 'اسمك',
@@ -188,7 +190,7 @@ export const translations = {
         time: 'يرجى تحديد وقت مفضل.',
       },
       msgTemplate: (name: string, email: string, service: string, duration: number, time: string, sectionName: string) =>
-        `طلب حجز جديد من موقع لافندر:\nالقسم: ${sectionName}\nالاسم: ${name}${email ? `\nالبريد: ${email}` : ''}\nالجلسة: ${service} (${duration} دقيقة)\nالوقت المفضل: ${time}`,
+        `طلب حجز جديد من موقع لافندر:\nالقسم: ${sectionName}\nالاسم: ${name}${email ? `\nالبريد: ${email}` : ''}\nالجلسة: ${service}${duration ? ` (${duration} دقيقة)` : ''}\nالوقت المفضل: ${time}`,
     },
   },
 };
